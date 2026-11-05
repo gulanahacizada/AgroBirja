@@ -1,0 +1,8 @@
+{
+  "name": "Agro Birja",
+  "description": "Agro Birja - Agricultural Trading and Information Platform",
+  "permissions": [],
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
