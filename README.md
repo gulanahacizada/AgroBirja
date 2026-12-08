@@ -1,45 +1,68 @@
-# Agro Birja
+# AgroBirja
 
-Kənd təsərrüfatı məhsullarının ticarət və informasiya platformasının frontend hissəsi.
+**AgroBirja** is an initiative focused on establishing Azerbaijan's first agricultural commodity exchange. The platform aims to create a transparent and competitive digital marketplace connecting farmers, agricultural producers, and buyers.
 
-**Texnologiyalar:** React 19, TypeScript, Vite, React Router, Axios.
+🌐 **Live Website:** [https://agrobirja.az/](https://agrobirja.az/)
 
-## Quraşdırma
+## Project Overview
+
+The platform is designed to digitalize agricultural trade processes and facilitate structured market relationships between agricultural producers and buyers.
+
+## My Contribution
+
+- Frontend development and implementation of user interfaces.
+- Development of reusable React components.
+- Integration with backend APIs.
+- Implementation of responsive layouts and interactive features.
+- Working with application state and data management.
+
+## Technologies
+
+- React 19
+- TypeScript
+- Vite
+- React Router
+- Axios
+
+## Installation
 
 ```bash
 npm install
-cp .env.example .env   # lazım olduqda VITE_API_URL dəyərini dəyişin
+cp .env.example .env
 ```
 
-## Əmrlər
+Update `VITE_API_URL` in the `.env` file if necessary.
 
-| Əmr | Təsvir |
+## Available Scripts
+
+| Command | Description |
 |---|---|
-| `npm run dev` | Development server: http://localhost:3000 |
-| `npm run build` | Production build (`dist/` qovluğuna) |
-| `npm run preview` | Build olunmuş versiyanı yoxlamaq |
-| `npm run typecheck` | TypeScript tip yoxlaması |
+| `npm run dev` | Starts the development server at `http://localhost:3000` |
+| `npm run build` | Creates a production build in the `dist/` directory |
+| `npm run preview` | Previews the production build |
+| `npm run typecheck` | Runs TypeScript type checking |
 
-## Konfiqurasiya
+## Configuration
 
-- `VITE_API_URL`: backend API ünvanı. Təyin edilməyibsə `https://api.agrobirja.az/api/` istifadə olunur.
+- `VITE_API_URL`: Backend API URL. Defaults to `https://api.agrobirja.az/api/` if not specified.
 
-## Struktur
+## Project Structure
 
-- `src/api`: axios instance (token, dil başlığı, 401 idarəsi)
-- `src/contexts`: API modulları üzrə context-lər (Auth, Account, File, Information və s.)
-- `src/hooks/useApi.ts`: ümumi sorğu hook-u
-- `src/pages`, `src/components`: səhifələr və komponentlər
-- `src/mockData`: hələ API-yə bağlanmamış bölmələr üçün test məlumatları və tərcümələr (i18n)
+- `src/api` – Axios instance and API configuration
+- `src/contexts` – Application contexts (Auth, Account, File, Information, etc.)
+- `src/hooks/useApi.ts` – Reusable API request hook
+- `src/pages` – Application pages
+- `src/components` – Reusable UI components
+- `src/mockData` – Mock data and translations for sections not yet connected to the API
 
-## Yerləşdirmə (deploy)
+## Deployment
 
-Sayt React Router ilə işləyir, ona görə server mövcud olmayan bütün yolları (`/birja`, `/news/5` və s.) `index.html`-ə yönləndirməlidir. Əks halda səhifə yeniləndikdə 404 alınır.
+The application uses React Router. The web server must redirect unknown routes (such as `/birja` and `/news/5`) to `index.html` to support client-side routing.
 
-| Server | Fayl |
-|---|---|
-| IIS (Windows) | `public/web.config` → build zamanı `dist/`-ə köçür (IIS **URL Rewrite** modulu quraşdırılmalıdır) |
-| Apache | `public/.htaccess` → `dist/`-ə köçür (`mod_rewrite` aktiv, `AllowOverride All` olmalıdır) |
-| Nginx | `deploy/nginx.conf` — nümunə; əsas sətir: `try_files $uri $uri/ /index.html;` |
-| Netlify / Cloudflare Pages | `public/_redirects` |
-| Vercel | `vercel.json` |
+Supported deployment configurations:
+
+- IIS – `public/web.config`
+- Apache – `public/.htaccess`
+- Nginx – `deploy/nginx.conf`
+- Netlify / Cloudflare Pages – `public/_redirects`
+- Vercel – `vercel.json`
